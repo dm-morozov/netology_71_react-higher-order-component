@@ -8,6 +8,7 @@ import { EnhancedTextToggle } from './components/classworkWithGPT/task6'
 import { EnhancedUpdateDisplay } from './components/classworkWithGPT/task7'
 import { EnhancedWelcomeMessage } from './components/classworkWithGPT/tast1'
 import withDateTimePretty from './components/FormattingPublicationDate/FormattingPublicationDate'
+import BlockIllumination from './components/BlockIllumination/BlockIllumination'
 
 function DateTime(props: { date: string }) {
   return <p className="date">{props.date}</p>
@@ -111,6 +112,10 @@ function App() {
         <div className="video-container">
           <VideoList list={list} />
         </div>
+      </div>
+      <div className="container">
+        <h3>Задача 9 - Подсвечивание блоков (Иллюминация)</h3>
+        <BlockIllumination />
       </div>
     </>
   )
