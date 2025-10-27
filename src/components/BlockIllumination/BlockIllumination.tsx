@@ -1,61 +1,103 @@
 // src/components/BlockIllumination/BlockIllumination.tsx
 
-function New(props) {
+import type { FC, ReactNode } from 'react'
+import withHighlight from './withHighlight'
+
+interface ListItem {
+  type: 'video' | 'article'
+  url?: string
+  title?: string
+  views: number
+}
+
+interface ListProps {
+  list: ListItem[]
+}
+
+interface WrapProps {
+  children: ReactNode // children — JSX-элемент или компонент, который оборачивается
+}
+
+export const New: React.FC<WrapProps> = ({ children }) => {
   return (
     <div className="wrap-item wrap-item-new">
       <span className="label">New!</span>
-      {props.children}
+      {children}
     </div>
   )
 }
 
-function Popular(props) {
+export const Popular: React.FC<WrapProps> = ({ children }) => {
   return (
     <div className="wrap-item wrap-item-popular">
       <span className="label">Popular!</span>
-      {props.children}
+      {children}
     </div>
   )
 }
 
-function Article(props) {
+export const Standart: FC<WrapProps> = ({ children }) => {
+  return <div className="wrap-item wrap-item-standart">{children}</div>
+}
+
+interface ArticleProps {
+  title: string
+  views: number
+}
+
+const Article: React.FC<ArticleProps> = ({ title, views }) => {
   return (
     <div className="item item-article">
       <h3>
-        <a href="#">{props.title}</a>
+        <a href="#">{title}</a>
       </h3>
-      <p className="views">Прочтений: {props.views}</p>
+      <p className="views">Прочтений: {views}</p>
     </div>
   )
 }
 
-function Video(props) {
+interface VideoProps {
+  url: string
+  views: number
+}
+
+const Video: FC<VideoProps> = ({ url, views }) => {
   return (
     <div className="item item-video">
       <iframe
-        src={props.url}
+        src={url}
         allow="autoplay; encrypted-media"
         allowFullScreen
       ></iframe>
-      <p className="views">Просмотров: {props.views}</p>
+      <p className="views">Просмотров: {views}</p>
     </div>
   )
 }
 
-function List(props) {
-  return props.list.map((item) => {
-    switch (item.type) {
-      case 'video':
-        return <Video {...item} />
+// Применяем HOC к Video и Article
+const HighlightedVideo = withHighlight(Video)
+const HighlightedArticle = withHighlight(Article)
 
-      case 'article':
-        return <Article {...item} />
-    }
-  })
+const List: FC<ListProps> = ({ list }) => {
+  return (
+    <>
+      {list.map((item, index) =>
+        item.type === 'video' ? (
+          <HighlightedVideo key={index} url={item.url!} views={item.views} />
+        ) : (
+          <HighlightedArticle
+            key={index}
+            title={item.title!}
+            views={item.views}
+          />
+        )
+      )}
+    </>
+  )
 }
 
-export default function BlockIllumination() {
-  const list = [
+const BlockIllumination: FC = () => {
+  const list: ListItem[] = [
     {
       type: 'video',
       url: 'https://www.youtube.com/embed/rN6nlNC9WQA?rel=0&amp;controls=0&amp;showinfo=0',
@@ -90,3 +132,5 @@ export default function BlockIllumination() {
 
   return <List list={list} />
 }
+
+export default BlockIllumination

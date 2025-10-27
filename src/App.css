@@ -13,6 +13,8 @@
   --new-label: #059669; /* Тёмно-зелёный для лейбла New */
   --popular-bg: #fef3c7; /* Светло-жёлтый для Popular */
   --popular-label: #d97706; /* Оранжевый для лейбла Popular */
+  --standard-bg: #f1f5f9; /* Светло-серый фон для Standard */
+  --standard-border: #64748b; /* Серый для рамки Standard */
 }
 
 body {
@@ -105,8 +107,18 @@ body {
   box-shadow: var(--shadow);
 }
 
+.wrap-item-standart {
+  background-color: var(--standard-bg);
+  border: 2px solid var(--standard-border);
+  box-shadow: var(--shadow);
+}
+
 .wrap-item-popular:hover {
   box-shadow: 0 6px 12px rgba(217, 119, 6, 0.2);
+}
+
+.wrap-item-standart:hover {
+  box-shadow: 0 6px 12px rgba(100, 116, 139, 0.2);
 }
 
 /* Лейбл для New/Popular */
