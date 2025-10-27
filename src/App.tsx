@@ -1,3 +1,4 @@
+import moment from 'moment'
 import './App.css'
 import { EnhancedTitleDisplay } from './components/classworkWithGPT/task2'
 import { EnhancedClickButton } from './components/classworkWithGPT/task3'
@@ -6,7 +7,13 @@ import { EnhancedTextDisplay } from './components/classworkWithGPT/task5'
 import { EnhancedTextToggle } from './components/classworkWithGPT/task6'
 import { EnhancedUpdateDisplay } from './components/classworkWithGPT/task7'
 import { EnhancedWelcomeMessage } from './components/classworkWithGPT/tast1'
-import { EnhancedDateTimePretty } from './components/FormattingPublicationDate/FormattingPublicationDate'
+import withDateTimePretty from './components/FormattingPublicationDate/FormattingPublicationDate'
+
+function DateTime(props: { date: string }) {
+  return <p className="date">{props.date}</p>
+}
+
+const EnhancedDateTimePretty = withDateTimePretty(DateTime)
 
 function Video(props: { url: string; date: string }) {
   return (
@@ -53,6 +60,14 @@ function App() {
       url: 'https://www.youtube.com/embed/TxbE79-1OSI?rel=0&amp;controls=0&amp;showinfo=0',
       date: '2017-12-02 05:24:00',
     },
+    {
+      url: 'https://www.youtube.com/embed/RvoQ_e4oiJM?si=jGB4du35p1GajcFz',
+      date: moment().subtract(12, 'minutes').format('YYYY-MM-DD HH:mm:ss'), // "12 минут назад"
+    },
+    {
+      url: 'https://www.youtube.com/embed/1F7TRne9qRI?si=fOmiwBZeW1yvO0L2',
+      date: moment().subtract(5, 'hours').format('YYYY-MM-DD HH:mm:ss'), // "5 часов назад"
+    },
   ]
 
   return (
@@ -83,7 +98,7 @@ function App() {
         <EnhancedTextDisplay text="Привет, мир!" />
         <EnhancedTextDisplay />
       </div>
-      <div className="content">
+      <div className="container">
         <h3>Задача 6 - Переключение видимости</h3>
         <EnhancedTextToggle content="Привет, это текст!" />
       </div>
@@ -91,10 +106,11 @@ function App() {
         <h3>Задача 7 - Время обновления</h3>
         <EnhancedUpdateDisplay content="Мой текст" />
       </div>
-
-      <h3>Форматирование даты публикации</h3>
-      <div className="container video-container">
-        <VideoList list={list} />
+      <div className="container">
+        <h3>Задача 8 - Форматирование даты публикации</h3>
+        <div className="video-container">
+          <VideoList list={list} />
+        </div>
       </div>
     </>
   )

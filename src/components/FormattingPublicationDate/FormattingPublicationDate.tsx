@@ -5,11 +5,6 @@ moment.locale('ru')
 
 interface DateTimeProps {
   date: string
-  prettyDate?: string
-}
-
-function DateTime(props: { date: string }) {
-  return <p className="date">{props.date}</p>
 }
 
 const withDateTimePretty = <P extends DateTimeProps>(
@@ -18,10 +13,10 @@ const withDateTimePretty = <P extends DateTimeProps>(
   return (props: P) => {
     const { date } = props
     const momentDate = moment(date)
-    const prettyDate = momentDate.fromNow()
+    const formattedDate = momentDate.fromNow()
 
-    return <WrappedComponent {...props} date={prettyDate} />
+    return <WrappedComponent {...props} date={formattedDate} />
   }
 }
 
-export const EnhancedDateTimePretty = withDateTimePretty(DateTime)
+export default withDateTimePretty
