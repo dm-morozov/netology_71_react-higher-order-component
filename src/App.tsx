@@ -38,6 +38,14 @@ function VideoList(props: { list: { url: string; date: string }[] }) {
 function App() {
   const list = [
     {
+      url: 'https://www.youtube.com/embed/RvoQ_e4oiJM?si=jGB4du35p1GajcFz',
+      date: moment().subtract(12, 'minutes').format('YYYY-MM-DD HH:mm:ss'), // "12 минут назад"
+    },
+    {
+      url: 'https://www.youtube.com/embed/1F7TRne9qRI?si=fOmiwBZeW1yvO0L2',
+      date: moment().subtract(5, 'hours').format('YYYY-MM-DD HH:mm:ss'), // "5 часов назад"
+    },
+    {
       url: 'https://www.youtube.com/embed/rN6nlNC9WQA?rel=0&amp;controls=0&amp;showinfo=0',
       date: '2017-07-31 13:24:00',
     },
@@ -60,14 +68,6 @@ function App() {
     {
       url: 'https://www.youtube.com/embed/TxbE79-1OSI?rel=0&amp;controls=0&amp;showinfo=0',
       date: '2017-12-02 05:24:00',
-    },
-    {
-      url: 'https://www.youtube.com/embed/RvoQ_e4oiJM?si=jGB4du35p1GajcFz',
-      date: moment().subtract(12, 'minutes').format('YYYY-MM-DD HH:mm:ss'), // "12 минут назад"
-    },
-    {
-      url: 'https://www.youtube.com/embed/1F7TRne9qRI?si=fOmiwBZeW1yvO0L2',
-      date: moment().subtract(5, 'hours').format('YYYY-MM-DD HH:mm:ss'), // "5 часов назад"
     },
   ]
 
